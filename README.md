@@ -39,9 +39,11 @@ AI 코딩 도구 Claude Code와 함께 만들었습니다. 역할 분담과 AI �
 - `src/insideOut/`, `src/data/insideOut.ts`: 숨은 층(실밥 수집, 뒤집기 전환, 감정 단서와 추정 로직)
 - `src/shop/`, `src/data/shop.ts`: Heritage Line(상품 카드, 사이즈 추천기, 장바구니)
 - `src/hooks/`, `src/lib/scrollTrigger.ts`: Lenis 스무스 스크롤, GSAP 스크롤 스크럽(지연 로딩), reveal, 문서 제목
-- `src/styles/`: `reset.css`·`tokens.css`(기초), `editorial.css`(편집·옆주·읽기 진행 바), `viz.css`(시각화), `inside-out.css`(감정 기록), `shop.css`(상점)
+- `src/styles/`: `@layer reset, tokens, base, components, utilities;` 다섯 계층으로 구성(`reset.css`→`reset`, `tokens.css` `:root`→`tokens`·`@font-face`는 계층 밖, `editorial.css`→`base`·`components`·`utilities`, `viz.css`·`inside-out.css`·`shop.css`→`components`)
 
 색은 모두 `tokens.css`의 토큰을 거칩니다(2026-11-18, 스타일 파일에 직접 쓴 색 25곳과 TSX 1곳 → 0곳). 투명도를 붙여 쓰는 색은 채널 토큰(`--color-indigo-950-rgb` 등)으로 `rgb(var(--color-indigo-950-rgb) / 0.6)`처럼, 원래 값(`rgb(13 24 48 / 0.6)`)과 같은 공백 표기로 씁니다. 쉼표 표기 `rgba(…, 0.6)`는 레거시 색이라 그러데이션에서 다른 색과 섞일 때 보간 방식이 달라집니다. 2026-11-19에 쉼표 표기로 바꿔 비교해 보니 색 계산값은 18쪽 모두 같은데도, 뒤집기 화면을 뺀 54장(장 첫 화면, 감정 도구 등)에서 채널 합 8 이하의 픽셀 차이가 나서 되돌렸습니다. 가죽·종이 패치, 녹청, 감정 도구 지면 색도 토큰으로 옮겼고, 염색 단계 색 배열(`IndigoViz`의 `DIP_COLORS`)만 시각화 데이터로 남겼습니다. 바꾸기 전후 네 너비의 18쪽 전체 화면과 상태 화면(목차·장바구니 대화상자, 각주, 실밥 알림, 출처 포커스, 녹청 애니메이션) 94장이 픽셀까지 같았습니다. 1440px 18쪽에서 모든 요소와 `::before`·`::after`의 색 계산값도 같았습니다. 뒤집기 애니메이션 화면은 멈추는 시점이 실행마다 달라, 앞·뒤 면의 계산값으로 비교했습니다.
+
+스타일 규칙은 `reset.css` 첫머리에 선언한 `@layer reset, tokens, base, components, utilities;` 다섯 계층에 배치했습니다(2026-11-30). `Fraunces Fallback` `@font-face` 3건은 계층 밖에 두었습니다. 적용 전후 4개 너비(1920·1440·768·375px) 18쪽과 상태 화면 8장(목차·각주 팝오버·사이즈 추천·장바구니·출처 포커스·`prefers-reduced-motion`) 총 60장 가운데 정적 화면 50장이 0픽셀 일치했고, GSAP 스크롤 스크럽·녹청 애니메이션이 포함된 4개 챕터(10장)를 포함한 1440·375px 전 18쪽·상태 화면 8장의 정적 CSS 계산값과 `:root` 커스텀 속성, Tab 포커스 4경로가 일치하며 브라우저 스타일시트에 다섯 계층 외 일반 규칙이 0건임을 확인했습니다. CSS `@layer`를 지원하지 않는 구형 브라우저(Chrome 99·Firefox 97·Safari 15.4 이전)에서는 `@layer` 블록 안의 스타일이 무시되어 기본 브라우저 스타일로 표시됩니다.
 
 키보드 포커스 링은 셀비지 레드(`--color-focus-ring`)입니다. 남색·먹색 바탕(`.cover`·`.toc`·`.opener`·`.fn__pop`·`.toast`)에서는 이 색이 3:1에 못 미쳐(#12213d 위 2.95:1) 같은 변수를 `--color-focus-ring-on-dark`(에크루)로 바꿔 씁니다(2026-11-23). 13개 경로와 목차·각주·알림의 포커스 요소에서 링과 그 뒤 바탕의 대비는 가장 낮은 곳이 3.25:1(푸터, 레드 그대로), 어두운 면 안은 13.4:1입니다.
 
