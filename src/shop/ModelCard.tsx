@@ -8,7 +8,7 @@ type ModelCardProps = {
   /** chapter: 챕터 끝 '이 시대의 한 벌', inline: 감정 결과 안의 작은 카드 */
   variant?: 'grid' | 'chapter' | 'inline';
   kicker?: string;
-  /** 이름의 제목 단계. 상점 목록처럼 h1 바로 아래에 놓이면 h2 (제목 단계를 건너뛰지 않게) */
+  /** 이름의 제목 단계. 상점 목록이나 챕터 끝 '이 시대의 한 벌'처럼 본문 절 밖에 놓이면 h2 (제목 단계를 건너뛰지 않게) */
   headingLevel?: 2 | 3;
 };
 

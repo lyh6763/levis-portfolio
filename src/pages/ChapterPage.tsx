@@ -135,7 +135,9 @@ function ChapterBody({ chapter, nextSlug }: { chapter: Chapter; nextSlug?: strin
 
       {model && (
         <aside className="era-pick" aria-label="이 시대의 한 벌">
-          <ModelCard model={model} variant="chapter" kicker="이 시대를 복각한 콘셉트 상품" />
+          {/* 본문 마지막 절의 하위가 아니라 아래 '주'와 나란한 구역이라 이름을 h2로 둔다.
+              h3로 두면 본문에 중간 제목이 없는 장(07 The Spread)에서 h1 다음에 h3가 온다. */}
+          <ModelCard model={model} variant="chapter" kicker="이 시대를 복각한 콘셉트 상품" headingLevel={2} />
         </aside>
       )}
 
