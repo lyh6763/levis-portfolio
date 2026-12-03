@@ -63,9 +63,12 @@ export function IndigoViz() {
           style={{ background: `color-mix(in srgb, ${color}, var(--color-ecru-50) ${swatchMix}%)` }}
           aria-hidden="true"
         />
-        <label className="indigo__wear-label" htmlFor={wearId}>
-          마모 <output htmlFor={wearId}>{wear}%</output>
-        </label>
+        {/* 레이블은 슬라이더 하나에만 잇고 현재 값(output)은 옆에 따로 둔다. 레이블 안에 output을 넣으면
+            레이블이 두 요소에 연결되고 슬라이더 이름에 값까지 섞인다. 값은 aria-valuetext가 읽는다. */}
+        <div className="indigo__wear-label">
+          <label htmlFor={wearId}>마모</label>
+          <output htmlFor={wearId}>{wear}%</output>
+        </div>
         <input
           id={wearId}
           className="indigo__range"
@@ -74,7 +77,7 @@ export function IndigoViz() {
           max={100}
           step={1}
           value={wear}
-          aria-valuetext={`마모 ${wear}%`}
+          aria-valuetext={`${wear}%`}
           onChange={(event) => setWear(Number(event.target.value))}
         />
       </div>
